@@ -1,0 +1,71 @@
+/* =============================================================
+   TAILWIND CSS v4 — archivo principal de estilos
+   ============================================================= */
+
+/* 1. Orden de las capas: lo que va más a la derecha GANA.
+      Los estilos viejos (legacy) quedan por debajo de las utilidades,
+      así una clase de Tailwind siempre le gana a un estilo viejo.
+      (Esta línea tiene que ir ANTES de cargar Tailwind.) */
+@layer theme, base, legacy, components, utilities;
+
+/* 2. Carga Tailwind y los estilos viejos */
+@import "tailwindcss";
+@import "./legacy.css" layer(legacy);
+
+/* 3. TU TEMA: colores y fuente propios.
+      Cada variable --color-XXX crea clases como bg-XXX, text-XXX, border-XXX.
+      Ejemplo: --color-cielo  →  text-cielo, bg-cielo, border-cielo
+      light-dark(claro, oscuro) cambia solo según el modo del sistema. */
+@theme {
+  --font-sans: "Roboto Condensed", system-ui, sans-serif;
+
+  --color-fondo: light-dark(#ffffff, #0b1226);    /* fondo de la página */
+  --color-tinte: light-dark(#eef3fc, #111a33);    /* fondo de bandas alternas */
+  --color-tinta: light-dark(#121826, #e8edf7);    /* texto principal */
+  --color-suave: light-dark(#4a5568, #a8b3c9);    /* texto secundario */
+  --color-cielo: light-dark(#1747b8, #6f9bff);    /* azul de títulos y enlaces */
+  --color-profundo: #0e2a6e;                      /* azul oscuro (Contacto) */
+  --color-acento: #d7262f;                        /* rojo de la chaqueta: botones */
+  --color-acento-oscuro: #b81d25;                 /* rojo al pasar el mouse */
+  --color-linea: light-dark(#d6deec, #24304f);    /* bordes */
+  --color-tarjeta: light-dark(#ffffff, #0f1830);  /* fondo de tarjetas */
+
+  /* Animación propia: se usa con la clase animate-subir */
+  --animate-subir: subir 0.8s ease-out both;
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Puente: los estilos viejos usan var(--sky), var(--card)…
+   Estas líneas los conectan con los colores nuevos del tema.
+   Cuando borres legacy.css, borra también este bloque. */
+:root {
+  color-scheme: light dark;
+  --bg: var(--color-fondo);
+  --tint: var(--color-tinte);
+  --ink: var(--color-tinta);
+  --muted: var(--color-suave);
+  --sky: var(--color-cielo);
+  --deep: var(--color-profundo);
+  --accent: var(--color-acento);
+  --line: var(--color-linea);
+  --card: var(--color-tarjeta);
+}
+
+/* 4. Estilos base de toda la página */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    @apply bg-fondo text-tinta font-sans text-[17px] leading-relaxed overflow-x-clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}

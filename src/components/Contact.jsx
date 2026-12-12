@@ -1,5 +1,10 @@
 import { perfil } from '../data.js'
 
+// 🎯 EJERCICIO 5 (medio) — Pasa este componente a Tailwind.
+// Fondo azul oscuro: bg-profundo text-white
+// Los botones: copia las clases de los botones de Hero.jsx
+// Reto extra: haz que el botón de WhatsApp sea verde (bg-[#25d366])
+
 export default function Contact() {
   return (
     <section id="contacto" className="band band-deep">

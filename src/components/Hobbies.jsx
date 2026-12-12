@@ -1,5 +1,7 @@
 import { fueraDelTrabajo } from '../data.js'
 
+// 🎯 EJERCICIO 2 (fácil) — Igual que About.jsx. Si ya hiciste el 1, este es copiar y pegar.
+
 export default function Hobbies() {
   return (
     <section className="band">

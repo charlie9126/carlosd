@@ -1,5 +1,9 @@
 import { proyectos } from '../data.js'
 
+// 🎯 EJERCICIO 4 (medio) — Pasa este componente a Tailwind.
+// Modelo: mira Services.jsx, es casi igual (aquí son 2 columnas: md:grid-cols-2).
+// Para la etiqueta (.tag): text-sm font-bold text-cielo
+
 export default function Projects() {
   return (
     <section id="proyectos" className="band">

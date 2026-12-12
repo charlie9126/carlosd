@@ -3,6 +3,11 @@ import { perfil, repos as misRepos } from '../data.js'
 import { useGithubRepos } from '../hooks/useGithubRepos.js'
 import RepoCard from './RepoCard.jsx'
 
+// 🎯 EJERCICIO 6 (difícil) — Pasa los filtros, el buscador y la lista a Tailwind.
+// Botón de filtro activo vs inactivo: usa el mismo truco de Navbar.jsx
+//   className={`... ${filtro === f.valor ? 'bg-cielo text-white' : 'bg-tarjeta'}`}
+// Buscador: w-full max-w-md min-h-12 rounded-xl border border-linea bg-tarjeta px-4 focus:outline-cielo
+
 const filtros = [
   { valor: 'todos', texto: 'Todos' },
   { valor: 'estudio', texto: 'De estudio' },

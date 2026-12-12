@@ -1,6 +1,8 @@
 # carlosd — Portafolio de Carlos Andrés Díaz Vargas
 
-Página personal hecha con **React + Vite**.
+Página personal hecha con **React + Vite + Tailwind CSS v4**.
+
+👉 Para practicar Tailwind, lee **[PRACTICA.md](PRACTICA.md)**.
 
 ## Cómo correrla
 
@@ -14,10 +16,11 @@ npm run dev     # abre http://localhost:5173
 | Quiero cambiar…              | Archivo                         |
 |------------------------------|---------------------------------|
 | Textos, proyectos, repos     | `src/data.js`                   |
-| Colores y estilos            | `src/index.css` (líneas 10-20)  |
+| Colores, fuente y tema       | `src/tailwind.css` (bloque `@theme`) |
+| Estilos viejos (por migrar)  | `src/legacy.css`                |
 | Orden o quitar secciones     | `src/App.jsx`                   |
 | Una sección por dentro       | `src/components/*.jsx`          |
-| Fotos                        | `public/char1.jpg`, `public/background.jpg` |
+| Fotos                        | `public/char1.jpg`, `src/assets/background.jpg` |
 
 ## Hooks que usa
 
